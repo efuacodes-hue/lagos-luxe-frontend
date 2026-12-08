@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Catalog | LagosLuxe</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">Lagos<span>Luxe</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" class="active">Shop All</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-btn">Cart <span class="cart-badge">0</span></a>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1>All Products</h1>
+          <p id="catalog-count">Showing all available products</p>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <input type="search" id="catalog-search" placeholder="Search by product name, keyword, or category..." aria-label="Filter products by keyword">
+        <select id="catalog-category" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+        </select>
+        <select id="catalog-sort" aria-label="Sort products">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="products-grid" id="catalog-products-grid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 LagosLuxe Commerce Ltd.</span>
+        <a href="login.html" style="color:#64748b;">Creator Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

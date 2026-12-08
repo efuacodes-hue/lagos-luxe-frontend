@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Admin Dashboard | LagosLuxe</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="admin-shell" id="admin-dashboard-shell">
+    <aside class="admin-sidebar" aria-label="Admin Sidebar">
+      <div class="admin-brand">Lagos<span>Luxe</span> Studio</div>
+      <ul class="admin-nav">
+        <li><button type="button" class="active" data-admin-tab="overview">Dashboard</button></li>
+        <li><button type="button" data-admin-tab="products">Products</button></li>
+        <li><button type="button" data-admin-tab="add-product">Add Product</button></li>
+        <li><button type="button" data-admin-tab="orders">Orders</button></li>
+        <li><button type="button" data-admin-tab="customers">Customers</button></li>
+        <li><button type="button" data-admin-tab="settings">Settings</button></li>
+        <li style="margin-top:auto;">
+          <button type="button" id="admin-logout-btn" style="color:#fca5a5;">Logout</button>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 style="font-size:1.6rem;">Creator Management Console</h1>
+          <p style="color:var(--text-secondary); font-size:0.9rem;">Manage products, stock levels, and live storefront publishing.</p>
+        </div>
+        <a href="index.html" target="_blank" class="btn btn-outline btn-sm">View Live Storefront &nearr;</a>
+      </div>
+
+      <!-- TAB 1: DASHBOARD OVERVIEW -->
+      <section data-admin-view="overview">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Revenue</div>
+            <div class="kpi-value" id="kpi-revenue">₦0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Orders</div>
+            <div class="kpi-value" id="kpi-orders">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Published Products</div>
+            <div class="kpi-value" id="kpi-products">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Low Stock Alerts (&le;5)</div>
+            <div class="kpi-value" id="kpi-low-stock">0</div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:1rem;">Recent Customer Orders</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="overview-orders-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: PRODUCTS INVENTORY -->
+      <section data-admin-view="products" class="hidden">
+        <div class="filters-bar">
+          <input type="search" id="admin-product-search" placeholder="Search inventory by name or category...">
+          <button type="button" class="btn btn-primary" data-admin-tab="add-product">+ Add New Product</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: ADD / EDIT PRODUCT -->
+      <section data-admin-view="add-product" class="hidden">
+        <div class="panel" style="max-width:680px;">
+          <h2 id="product-form-heading" style="margin-bottom:1.25rem;">Add New Product</h2>
+          <div id="admin-form-feedback" class="hidden" role="alert"></div>
+
+          <form id="admin-product-form" novalidate>
+            <div class="form-group">
+              <label for="prod-image-file">Product Image (Upload from computer)</label>
+              <input type="file" id="prod-image-file" accept="image/*">
+              <div class="image-preview-box" id="image-preview-box">
+                <span>Image Preview</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-name">Product Name</label>
+              <input type="text" id="prod-name" required placeholder="e.g., Ankara Tailored Blazer">
+            </div>
+
+            <div class="form-group">
+              <label for="prod-desc">Description</label>
+              <textarea id="prod-desc" rows="3" required placeholder="Detailed product description for customers..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prod-price">Price (₦ NGN)</label>
+                <input type="number" id="prod-price" min="100" step="100" required placeholder="25000">
+              </div>
+              <div class="form-group">
+                <label for="prod-stock">Available Stock</label>
+                <input type="number" id="prod-stock" min="0" step="1" required placeholder="10">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-category">Category</label>
+              <select id="prod-category" required>
+                <option value="">Select Category</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Home & Living">Home & Living</option>
+                <option value="Beauty & Care">Beauty & Care</option>
+              </select>
+            </div>
+
+            <button type="submit" id="prod-submit-btn" class="btn btn-primary">Add Product</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: ORDERS -->
+      <section data-admin-view="orders" class="hidden">
+        <h2 style="margin-bottom:1rem;">Customer Orders</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Delivery Address</th>
+                <th>Total</th>
+                <th>Fulfillment Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: CUSTOMERS -->
+      <section data-admin-view="customers" class="hidden">
+        <h2 style="margin-bottom:1rem;">Customer Directory</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+              </tr>
+            </thead>
+            <tbody id="admin-customers-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 6: SETTINGS & SECURITY ARCHITECTURE -->
+      <section data-admin-view="settings" class="hidden">
+        <div class="panel" style="max-width:680px;">
+          <h2 style="margin-bottom:0.75rem;">Store & Security Architecture</h2>
+          <p style="color:var(--text-secondary); margin-bottom:1rem;">
+            Store Currency: <strong>Nigerian Naira (₦ / NGN)</strong> &bull; Flat Delivery Fee: <strong>₦2,500</strong>
+          </p>
+          <div class="alert alert-danger" style="margin-bottom:0;">
+            <strong>Prototype Security Notice:</strong> Authentication and catalog persistence currently run in browser <code>localStorage</code> for front-end demonstration. Before launching to production, connect the data layer to a server-side backend (Node.js/Express, PostgreSQL/MongoDB, Firebase, or Supabase) with HTTP-only session tokens.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

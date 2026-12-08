@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Sign In | LagosLuxe</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">Lagos<span>Luxe</span></a>
+      <a href="index.html" class="btn btn-outline btn-sm">&larr; Return to Storefront</a>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="auth-card" aria-labelledby="login-heading">
+      <h1 id="login-heading" style="font-size:1.6rem; margin-bottom:0.35rem;">Creator Portal</h1>
+      <p style="color:var(--text-secondary); margin-bottom:1.5rem; font-size:0.92rem;">
+        Sign in with your authorized creator credentials to manage catalog inventory and orders.
+      </p>
+
+      <div id="login-error" class="alert alert-danger hidden" role="alert"></div>
+
+      <form id="creator-login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Username or Email</label>
+          <input type="text" id="login-email" autocomplete="username" required placeholder="Enter creator username or email">
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" autocomplete="current-password" required placeholder="Enter password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Dashboard</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

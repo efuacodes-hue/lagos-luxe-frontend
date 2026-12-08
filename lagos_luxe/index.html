@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LagosLuxe | Curated Nigerian Lifestyle & Modern Essentials</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">Lagos<span>Luxe</span></a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="products.html">Shop All</a></li>
+          <li><a href="products.html?category=Fashion">Fashion</a></li>
+          <li><a href="products.html?category=Electronics">Electronics</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <form id="nav-search-form" class="nav-search" role="search">
+          <input type="search" id="nav-search-input" placeholder="Search products..." aria-label="Search products">
+        </form>
+        <a href="cart.html" class="cart-btn" aria-label="Shopping Cart">
+          Cart <span class="cart-badge">0</span>
+        </a>
+        <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Toggle Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-tag">Nationwide Express Delivery</span>
+          <h1>Discover Products You'll Love</h1>
+          <p>Curated craftsmanship, modern electronics, and elevated everyday essentials crafted for contemporary living across Nigeria.</p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-accent">Shop Now</a>
+            <a href="#featured-section" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.35);">Explore Featured</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80" alt="LagosLuxe Lifestyle Showcase">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Shop by Category</h2>
+            <p>Browse thoughtfully organized collections tailored to your lifestyle.</p>
+          </div>
+        </div>
+        <div class="categories-grid" id="home-categories-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="featured-section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Featured Products</h2>
+            <p>Customer favorites handpicked by our merchandising team.</p>
+          </div>
+          <a href="products.html" class="btn btn-outline btn-sm">View All Products &rarr;</a>
+        </div>
+        <div class="products-grid" id="featured-products-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>New Arrivals</h2>
+            <p>Fresh releases added directly from our studio and partners.</p>
+          </div>
+        </div>
+        <div class="products-grid" id="new-arrivals-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Elevate Your Everyday Shopping Experience</h2>
+          <p>Enjoy transparent Naira pricing, verified stock availability, and fast doorstep delivery in Lagos, Abuja, Port Harcourt, and nationwide.</p>
+          <a href="products.html" class="btn btn-primary">Browse Full Catalog</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Lagos<span style="color:#d97706;">Luxe</span></h3>
+          <p>Modern Nigerian e-commerce destination for fashion, electronics, homeware, and self-care essentials.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="products.html?category=Fashion">Fashion</a></li>
+            <li><a href="products.html?category=Electronics">Electronics</a></li>
+            <li><a href="products.html?category=Home%20%26%20Living">Home & Living</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="products.html">Track Inventory</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Victoria Island, Lagos, Nigeria</li>
+            <li>support@lagosluxe.ng</li>
+            <li>+234 (0) 800 524 6758</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 LagosLuxe Commerce Ltd. All rights reserved.</span>
+        <a href="login.html" style="color:#64748b;">Creator Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

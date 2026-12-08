@@ -1,0 +1,360 @@
+Create a professional, modern, responsive e-commerce web application using **HTML, CSS, and vanilla JavaScript**.
+
+The website should have two different user roles:
+
+1. **Creator/Admin**
+2. **Customer/User**
+
+The application should provide a professional shopping experience for customers while giving the creator a private dashboard for managing products.
+
+### 1. General Design
+
+Create a clean, modern e-commerce interface with:
+
+- Professional homepage
+- Responsive design for desktop, tablet, and mobile
+- Modern navigation bar
+- Product search
+- Product categories
+- Product cards
+- Product images
+- Product names
+- Product descriptions
+- Product prices
+- "Add to Cart" buttons
+- Shopping cart
+- Checkout interface
+- Footer with useful links
+- Attractive hover effects and smooth animations
+- Professional typography and spacing
+- Mobile-friendly hamburger navigation
+
+Use a polished e-commerce design rather than a basic HTML template.
+
+### 2. Customer/User Experience
+
+Customers should be able to:
+
+- Browse all available products
+- Search for products
+- Filter products by category
+- View product images
+- View product names
+- View product descriptions
+- View product prices
+- Open a product to see more information
+- Add products to a shopping cart
+- Increase or decrease product quantities
+- Remove products from the cart
+- See the total price
+- Proceed to checkout
+- Enter basic customer information
+- See an order summary
+
+Customers must NOT have access to the creator/admin dashboard.
+
+### 3. Creator/Admin Login
+
+Create a separate creator/admin login system.
+
+The login page should contain:
+
+- Username/email field
+- Password field
+- Login button
+- Proper validation
+- Error messages for incorrect credentials
+- Logout button
+
+For this front-end prototype, use JavaScript authentication with clearly separated creator credentials.
+
+IMPORTANT:
+
+Do not expose the creator credentials visibly anywhere on the customer-facing website.
+
+After a successful creator login, redirect the creator to a private **Admin Dashboard**.
+
+### 4. Admin Dashboard
+
+The admin dashboard should look different from the customer interface.
+
+The creator should be able to:
+
+- Add new products
+- Upload/select product pictures from their computer
+- Enter product name
+- Enter product description
+- Enter product price
+- Select a product category
+- Set available stock
+- Edit existing products
+- Delete products
+- View all products
+- Search products
+- View basic sales/order information
+- Log out
+
+Create a professional dashboard with a sidebar containing items such as:
+
+- Dashboard
+- Products
+- Add Product
+- Orders
+- Customers
+- Settings
+- Logout
+
+The creator should be able to upload a product image through an HTML file input.
+
+When a product is created, its image, name, description, price, category, and stock should immediately appear in the customer-facing product catalog.
+
+### 5. Product Management
+
+Create a product data structure in JavaScript containing information such as:
+
+```javascript
+{
+    id: 1,
+    name: "Product Name",
+    description: "Product description",
+    price: 25000,
+    category: "Category",
+    image: "image-url",
+    stock: 10
+}
+```
+
+Allow the creator to add, edit, and delete products.
+
+Use **localStorage** so that products and basic application data remain available after refreshing the page.
+
+When the creator uploads an image, use a suitable browser-based approach such as FileReader to preview/store the image for this front-end prototype.
+
+### 6. Customer and Creator Permissions
+
+The application must clearly separate permissions.
+
+CUSTOMER:
+
+- Can view products
+- Can search products
+- Can add products to cart
+- Can checkout
+- Cannot add products
+- Cannot edit products
+- Cannot delete products
+- Cannot access the admin dashboard
+- Cannot access creator settings
+
+CREATOR:
+
+- Can access the admin dashboard
+- Can add products
+- Can upload product images
+- Can edit products
+- Can delete products
+- Can manage inventory
+- Can view orders
+- Can log out
+
+If a customer attempts to access an admin-only page, redirect them to the normal customer homepage or login page.
+
+### 7. Homepage
+
+Design an attractive homepage with:
+
+- Hero section
+- Store name/logo
+- Promotional message
+- "Shop Now" button
+- Featured products
+- Product categories
+- New arrivals section
+- Call-to-action section
+- Footer
+
+Example layout:
+
+HOME
+
+Hero:
+"Discover Products You'll Love"
+
+[Shop Now]
+
+Featured Products
+
+[Product Card] [Product Card] [Product Card] [Product Card]
+
+Categories
+
+[Category] [Category] [Category]
+
+### 8. Product Cards
+
+Each product card should contain:
+
+- Product image
+- Product name
+- Short description
+- Price
+- Stock status
+- View Details button
+- Add to Cart button
+
+Use Nigerian Naira formatting for prices, for example:
+
+**₦25,000**
+
+Format prices using JavaScript where appropriate.
+
+### 9. Shopping Cart
+
+Create a functional cart system.
+
+The cart should:
+
+- Store selected products
+- Display product image
+- Display product name
+- Display price
+- Display quantity
+- Calculate subtotal
+- Calculate total
+- Allow quantity changes
+- Allow products to be removed
+- Persist cart data using localStorage
+
+Display a cart counter in the navigation bar.
+
+### 10. Checkout
+
+Create a professional checkout page containing:
+
+Customer Information:
+
+- Full name
+- Email
+- Phone number
+- Delivery address
+
+Order Summary:
+
+- Products
+- Quantities
+- Prices
+- Subtotal
+- Total
+
+Include a "Place Order" button.
+
+For this prototype, do not implement real payment processing unless a payment API is specifically added later.
+
+### 11. Admin Product Upload
+
+The creator should have an "Add Product" form:
+
+Product Image:
+[Choose Image]
+
+Product Name:
+[________________]
+
+Description:
+[________________]
+
+Price:
+[________________]
+
+Category:
+[Select Category]
+
+Stock:
+[________________]
+
+[Add Product]
+
+After submission:
+
+1. Validate the fields.
+2. Display an image preview.
+3. Save the product.
+4. Update the product catalog.
+5. Display a success message.
+6. Clear the form.
+
+### 12. Security Architecture
+
+Make it clear in the code that the login system is a **front-end prototype only**.
+
+Do not pretend that localStorage-based authentication is secure.
+
+Structure the application so that it can later be connected to a real backend using technologies such as:
+
+- Node.js
+- Express
+- MySQL/PostgreSQL
+- MongoDB
+- Firebase
+- Supabase
+
+For a real production website, authentication and authorization must be handled server-side.
+
+### 13. File Structure
+
+Organize the project cleanly:
+
+```text
+ecommerce/
+│
+├── index.html
+├── login.html
+├── admin.html
+├── products.html
+├── cart.html
+├── checkout.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   ├── app.js
+│   ├── auth.js
+│   ├── products.js
+│   ├── cart.js
+│   └── admin.js
+│
+└── assets/
+    └── images/
+```
+
+### 14. Code Quality
+
+Write clean, organized, maintainable code.
+
+Requirements:
+
+- Use semantic HTML5
+- Use modern CSS
+- Use CSS variables
+- Use Flexbox and CSS Grid
+- Use responsive media queries
+- Use vanilla JavaScript without unnecessary frameworks
+- Avoid duplicated code
+- Add comments explaining important sections
+- Validate user input
+- Handle errors gracefully
+- Make buttons and forms accessible
+- Use meaningful IDs and class names
+
+### 15. Final Requirement
+
+The finished application should feel like a **real professional e-commerce website**, not a simple school project.
+
+The creator should be able to log in, enter the private dashboard, upload a product picture and product information, and publish the product.
+
+Customers should then be able to see that product, its image, description, and price on the store and add it to their cart.
+
+Make the entire interface visually polished, responsive, intuitive, and easy to use.
+
+Provide all required HTML, CSS, and JavaScript files with complete working code. Do not leave placeholder functions or unfinished sections.
